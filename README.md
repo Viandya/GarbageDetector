@@ -2,20 +2,19 @@
 
 ML model for detecting garbage code (useless comments, TODO/FIXME, dead code)
 
-## Quick start
+## Quick Start
 
 ```bash
+# Installation
 conda create -n codebert_garbage python=3.10
 conda activate codebert_garbage
-pip install torch transformers datasets scikit-learn numpy tqdm pyyaml
+pip install -r requirements.txt
 
-python -c "
-from datasets import load_dataset
-import json
-dataset = load_dataset('microsoft/code-comment-consistency', split='train')
-with open('data.jsonl', 'w') as f:
-    for i, item in enumerate(dataset.select(range(50000))):
-        f.write(json.dumps(item) + '\n')
-"
+# Training
+chmod +x scripts/run_training.sh
+./scripts/run_training.sh
 
-python train.py
+# Usage
+python -c "from src.models.predict import GarbageCodeDetector; \
+    d = GarbageCodeDetector(); \
+    print(d.predict('// TODO: fix this', 'some comment'))"

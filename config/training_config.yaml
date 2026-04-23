@@ -1,0 +1,28 @@
+model:
+  name: "microsoft/codebert-base"
+  num_labels: 2
+  dropout: 0.1
+
+training:
+  batch_size: 8      
+  learning_rate: 2e-5
+  num_epochs: 3
+  warmup_steps: 500
+  weight_decay: 0.01
+  max_length: 256
+  gradient_accumulation_steps: 2
+  
+data:
+  train_file: "data/processed/train.jsonl"
+  val_file: "data/processed/val.jsonl"
+  test_file: "data/processed/test.jsonl"
+  
+output:
+  model_dir: "data/models/codebert_garbage"
+  logs_dir: "logs"
+  save_steps: 500
+  eval_steps: 500
+  
+device:
+  use_mps: true
+  use_cuda: false
